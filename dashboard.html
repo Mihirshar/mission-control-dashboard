@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">◉</span>
+            <span class="brand-text">Mission Control</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-label">Overview</div>
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">⊞</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-view="agents">
+                    <span class="nav-icon">◎</span> Agents
+                </a>
+            </div>
+            <div class="nav-section" id="projectNav">
+                <div class="nav-label">Projects <span class="nav-count" id="projectCount">0</span></div>
+                <!-- Populated dynamically -->
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">System</div>
+                <a href="#" class="nav-item" data-view="session">
+                    <span class="nav-icon">📋</span> Session Log
+                </a>
+                <a href="#" class="nav-item" data-view="roadmap">
+                    <span class="nav-icon">🗺️</span> GSD Roadmap
+                </a>
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🌐</span> Showcase Site
+                </a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-badge">
+                <div class="user-avatar">S</div>
+                <div class="user-info">
+                    <div class="user-name">Sharm</div>
+                    <div class="user-status"><span class="online-dot"></span> Online</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                <span class="page-subtitle" id="pageSubtitle">Loading...</span>
+            </div>
+            <div class="topbar-right">
+                <button class="refresh-btn" id="refreshBtn" title="Refresh data">⟳</button>
+                <div class="live-clock" id="liveClock"></div>
+                <div class="sync-badge"><span class="sync-dot"></span> Google Drive</div>
+            </div>
+        </header>
+
+        <!-- ===== Dashboard View ===== -->
+        <div class="view active" id="view-dashboard">
+            <div class="status-row" id="statusRow">
+                <div class="status-card">
+                    <div class="status-label">Projects</div>
+                    <div class="status-value"><span class="status-number" id="statProjects">—</span></div>
+                    <div class="status-bar">
+                        <div class="bar-fill" id="barProjects"></div>
+                    </div>
+                </div>
+                <div class="status-card">
+                    <div class="status-label">With Skills</div>
+                    <div class="status-value"><span class="status-number" id="statSkills">—</span></div>
+                    <div class="status-bar">
+                        <div class="bar-fill" id="barSkills" style="background:var(--accent-purple)"></div>
+                    </div>
+                </div>
+                <div class="status-card">
+                    <div class="status-label">Agents</div>
+                    <div class="status-value"><span class="status-number" id="statAgents">—</span></div>
+                    <div class="status-bar">
+                        <div class="bar-fill" id="barAgents" style="background:var(--accent-green)"></div>
+                    </div>
+                </div>
+                <div class="status-card">
+                    <div class="status-label">GSD Progress</div>
+                    <div class="status-value"><span class="status-number" id="statGSD">—</span></div>
+                    <div class="status-bar">
+                        <div class="bar-fill" id="barGSD" style="background:var(--gradient-main)"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel agents-panel">
+                    <div class="panel-header">
+                        <h2>Agents</h2><span class="panel-badge live">LIVE</span>
+                    </div>
+                    <div id="agentsList" class="agent-list"></div>
+                </div>
+                <div class="right-column">
+                    <div class="panel session-panel">
+                        <div class="panel-header">
+                            <h2>Last Session</h2><span class="panel-badge">SESSION.md</span>
+                        </div>
+                        <div id="sessionContent" class="session-content">
+                            <div class="dim">Loading...</div>
+                        </div>
+                    </div>
+                    <div class="panel pulse-panel">
+                        <div class="panel-header">
+                            <h2>Project Pulse</h2><span class="panel-badge">Live scan</span>
+                        </div>
+                        <div id="pulseContent" class="project-cards"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Agents View ===== -->
+        <div class="view" id="view-agents">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>All Agents</h2>
+                </div>
+                <div id="agentsFullList" class="agent-list"></div>
+            </div>
+        </div>
+
+        <!-- ===== Project Detail View ===== -->
+        <div class="view" id="view-project">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 id="projDetailName">Project</h2>
+                    <span class="panel-badge" id="projDetailType">—</span>
+                </div>
+                <div class="project-detail-grid">
+                    <div class="detail-section">
+                        <h3>Info</h3>
+                        <div class="detail-row"><span class="detail-label">Path</span><span class="detail-value mono"
+                                id="projDetailPath">—</span></div>
+                        <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value"
+                                id="projDetailStatus">—</span></div>
+                        <div class="detail-row"><span class="detail-label">Last Modified</span><span
+                                class="detail-value" id="projDetailModified">—</span></div>
+                        <div class="detail-row"><span class="detail-label">Description</span><span class="detail-value"
+                                id="projDetailDesc">—</span></div>
+                    </div>
+                    <div class="detail-section">
+                        <h3>Tech Stack</h3>
+                        <div id="projDetailStack" class="tag-list"></div>
+                    </div>
+                    <div class="detail-section">
+                        <h3>Tags</h3>
+                        <div id="projDetailTags" class="tag-list"></div>
+                    </div>
+                    <div class="detail-section" id="projSkillSection" style="display:none">
+                        <h3>Skill Module</h3>
+                        <div id="projDetailSkill" class="skill-preview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Session View ===== -->
+        <div class="view" id="view-session">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Session History</h2>
+                </div>
+                <div id="sessionFullContent" class="md-content"></div>
+            </div>
+        </div>
+
+        <!-- ===== Roadmap View ===== -->
+        <div class="view" id="view-roadmap">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>GSD Roadmap</h2>
+                </div>
+                <div id="roadmapContent" class="md-content"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

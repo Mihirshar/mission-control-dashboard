@@ -1,0 +1,13 @@
+{
+    "name": "mission-control-dashboard",
+    "version": "1.0.0",
+    "description": "Mission Control — Live Dashboard for AI Coding Agents",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2"
+    }
+}

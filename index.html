@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Control — Persistent Memory for AI Coding Assistants</title>
+  <meta name="description" content="Give Claude Code, Antigravity, and Cursor persistent memory, personality, and project awareness across sessions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">◉</span>
+        <span class="logo-text">Mission Control</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#setup">Setup</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Open Source · File-Based · Zero Dependencies
+      </div>
+      <h1 class="hero-title">
+        Your AI remembers<br>
+        <span class="gradient-text">everything.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Persistent memory, personality, and project awareness for AI coding assistants.
+        No external services. No paid add-ons. Just markdown files on your drive.
+      </p>
+      <div class="hero-ctas">
+        <a href="#setup" class="btn btn-primary">
+          <span>Get Started</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost">See How It Works</a>
+      </div>
+
+      <!-- Terminal Preview -->
+      <div class="terminal-preview">
+        <div class="terminal-bar">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">PowerShell — Mission Control</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line" style="--delay: 0">
+            <span class="prompt">❯</span>
+            <span class="cmd">claude --directory "G:\My Drive\Mission Control"</span>
+          </div>
+          <div class="terminal-line" style="--delay: 1">
+            <span class="dim">Loading CLAUDE.md...</span>
+          </div>
+          <div class="terminal-line" style="--delay: 2">
+            <span class="dim">Reading identity/SOUL.md, VOICE.md, MEMORY.md...</span>
+          </div>
+          <div class="terminal-line" style="--delay: 3">
+            <span class="dim">Reading state/SESSION.md, pulse.md...</span>
+          </div>
+          <div class="terminal-line" style="--delay: 4">
+            <span class="output"></span>
+          </div>
+          <div class="terminal-line" style="--delay: 5">
+            <span class="claude-response">Hey Sharm. Last session we fixed the LiveBuy hero slider and</span>
+          </div>
+          <div class="terminal-line" style="--delay: 6">
+            <span class="claude-response">updated PropIQ's scraper config. LinguaPath's Phase 1 auth</span>
+          </div>
+          <div class="terminal-line" style="--delay: 7">
+            <span class="claude-response">flow is still pending your Firebase setup.</span>
+          </div>
+          <div class="terminal-line" style="--delay: 8">
+            <span class="output"></span>
+          </div>
+          <div class="terminal-line" style="--delay: 9">
+            <span class="claude-response">What do you want to tackle today?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Comparison -->
+  <section class="comparison" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Problem</span>
+        <h2>Every session starts from <span class="gradient-text">zero.</span></h2>
+        <p>AI coding assistants forget everything when you close the terminal. Mission Control fixes that.</p>
+      </div>
+      <div class="comparison-grid">
+        <div class="comparison-card before">
+          <div class="card-label">
+            <span class="status-dot red"></span>
+            Without Mission Control
+          </div>
+          <div class="chat-bubbles">
+            <div class="bubble ai">"Hi! I'm Claude. How can I help you today?"</div>
+            <div class="bubble user">"We're building a real estate analyzer called PropIQ..."</div>
+            <div class="bubble user">"The tech stack is React + Vite..."</div>
+            <div class="bubble user">"Last time we discussed adding a scraper..."</div>
+            <div class="bubble user">"My name is Sharm by the way..."</div>
+            <div class="bubble ai">"Thank you for the context! I'd be happy to help..."</div>
+          </div>
+          <div class="card-verdict">⏱️ 10 minutes wasted. Every. Single. Time.</div>
+        </div>
+        <div class="comparison-card after">
+          <div class="card-label">
+            <span class="status-dot green"></span>
+            With Mission Control
+          </div>
+          <div class="chat-bubbles">
+            <div class="bubble ai">"Hey Sharm. Last time we planned the Playwright scraper for PropIQ. The React frontend is ready for live data integration. Want to start on the backend?"</div>
+            <div class="bubble user">"Yes, let's do it."</div>
+            <div class="bubble ai">"On it. Loading PropIQ skill module..."</div>
+          </div>
+          <div class="card-verdict">⚡ Instant context. Like picking up with a colleague.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section class="architecture" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Architecture</span>
+        <h2>Three layers. <span class="gradient-text">All markdown.</span></h2>
+        <p>No databases. No APIs. No Docker. Just files you can read, edit, and own.</p>
+      </div>
+
+      <div class="arch-layers">
+        <!-- Layer 1: Identity -->
+        <div class="layer" id="layer-identity">
+          <div class="layer-header">
+            <div class="layer-number">01</div>
+            <div class="layer-info">
+              <h3>Identity</h3>
+              <p>Who is Claude in this collaboration?</p>
+            </div>
+          </div>
+          <div class="layer-files">
+            <div class="file-card">
+              <div class="file-icon">🧬</div>
+              <div class="file-name">SOUL.md</div>
+              <div class="file-desc">Values, boundaries, collaboration principles</div>
+              <div class="file-freq">Rarely changes</div>
+            </div>
+            <div class="file-card">
+              <div class="file-icon">🎭</div>
+              <div class="file-name">VOICE.md</div>
+              <div class="file-desc">Personality, tone, editorial instincts</div>
+              <div class="file-freq">Changes slowly</div>
+            </div>
+            <div class="file-card">
+              <div class="file-icon">🧠</div>
+              <div class="file-name">MEMORY.md</div>
+              <div class="file-desc">Facts about you, your projects, your patterns</div>
+              <div class="file-freq">Grows over time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 2: State -->
+        <div class="layer" id="layer-state">
+          <div class="layer-header">
+            <div class="layer-number">02</div>
+            <div class="layer-info">
+              <h3>State</h3>
+              <p>What's happening right now?</p>
+            </div>
+          </div>
+          <div class="layer-files">
+            <div class="file-card highlight">
+              <div class="file-icon">📋</div>
+              <div class="file-name">SESSION.md</div>
+              <div class="file-desc">The secret weapon — handoff note between sessions</div>
+              <div class="file-freq">Every session</div>
+            </div>
+            <div class="file-card">
+              <div class="file-icon">📊</div>
+              <div class="file-name">pulse.md</div>
+              <div class="file-desc">Project dashboard — what's shipping, what's stuck</div>
+              <div class="file-freq">When status changes</div>
+            </div>
+            <div class="file-card">
+              <div class="file-icon">🎯</div>
+              <div class="file-name">focus.json</div>
+              <div class="file-desc">Machine-readable attention state</div>
+              <div class="file-freq">When focus shifts</div>
+            </div>
+            <div class="file-card">
+              <div class="file-icon">📅</div>
+              <div class="file-name">daily-log/</div>
+              <div class="file-desc">Timestamped session summaries</div>
+              <div class="file-freq">Every session</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 3: Skills -->
+        <div class="layer" id="layer-skills">
+          <div class="layer-header">
+            <div class="layer-number">03</div>
+            <div class="layer-info">
+              <h3>Skills</h3>
+              <p>How does Claude work in specific domains?</p>
+            </div>
+          </div>
+          <div class="layer-files">
+            <div class="file-card">
+              <div class="file-icon">🛍️</div>
+              <div class="file-name">livebuy-local/</div>
+              <div class="file-desc">React + Vite cinematic commerce platform</div>
+              <div class="file-freq">On demand</div>
+            </div>
+            <div class="file-card">
+              <div class="file-icon">🏠</div>
+              <div class="file-name">propiq/</div>
+              <div class="file-desc">Real estate AI deal analyzer</div>
+              <div class="file-freq">On demand</div>
+            </div>
+            <div class="file-card">
+              <div class="file-icon">📚</div>
+              <div class="file-name">linguapath/</div>
+              <div class="file-desc">Flutter/Firebase language learning app</div>
+              <div class="file-freq">On demand</div>
+            </div>
+            <div class="file-card">
+              <div class="file-icon">⚙️</div>
+              <div class="file-name">your-project/</div>
+              <div class="file-desc">Add any project and Claude loads its context</div>
+              <div class="file-freq">On demand</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platforms -->
+  <section class="platforms" id="platforms">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Works Everywhere</span>
+        <h2>One system. <span class="gradient-text">Three platforms.</span></h2>
+        <p>Mission Control works with every major AI coding assistant.</p>
+      </div>
+
+      <div class="platform-tabs">
+        <button class="platform-tab active" data-platform="claude">
+          <span class="tab-icon">◈</span>
+          Claude Code
+        </button>
+        <button class="platform-tab" data-platform="antigravity">
+          <span class="tab-icon">◎</span>
+          Antigravity
+        </button>
+        <button class="platform-tab" data-platform="cursor">
+          <span class="tab-icon">▸</span>
+          Cursor
+        </button>
+      </div>
+
+      <div class="platform-panels">
+        <!-- Claude Code -->
+        <div class="platform-panel active" id="panel-claude">
+          <div class="platform-content">
+            <div class="platform-info">
+              <h3>Claude Code</h3>
+              <p class="platform-tagline">The native experience. Auto-loads CLAUDE.md on boot.</p>
+              <div class="feature-list">
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Auto-loads <code>CLAUDE.md</code> from any directory</span>
+                </div>
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Full file system read/write access</span>
+                </div>
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Native terminal commands</span>
+                </div>
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>GSD slash commands (<code>/gsd:new-project</code>)</span>
+                </div>
+              </div>
+              <div class="platform-boot">
+                <span class="boot-label">Boot command:</span>
+                <code class="boot-cmd">claude --directory "G:\My Drive\Mission Control"</code>
+              </div>
+            </div>
+            <div class="platform-how">
+              <h4>How It Works</h4>
+              <div class="flow-steps">
+                <div class="flow-step">
+                  <div class="step-num">1</div>
+                  <div class="step-text">Point Claude Code at Mission Control folder</div>
+                </div>
+                <div class="flow-step">
+                  <div class="step-num">2</div>
+                  <div class="step-text">CLAUDE.md auto-loads into system prompt</div>
+                </div>
+                <div class="flow-step">
+                  <div class="step-num">3</div>
+                  <div class="step-text">Claude reads identity + state files silently</div>
+                </div>
+                <div class="flow-step">
+                  <div class="step-num">4</div>
+                  <div class="step-text">Greets you with full context — like a colleague</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Antigravity -->
+        <div class="platform-panel" id="panel-antigravity">
+          <div class="platform-content">
+            <div class="platform-info">
+              <h3>Antigravity</h3>
+              <p class="platform-tagline">Google DeepMind's AI coding IDE. Uses SKILL.md files.</p>
+              <div class="feature-list">
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Reads <code>SKILL.md</code> files for context</span>
+                </div>
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Workflow integration via <code>.agents/workflows/</code></span>
+                </div>
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Full file system + browser access</span>
+                </div>
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Knowledge Items persist across conversations</span>
+                </div>
+              </div>
+              <div class="platform-boot">
+                <span class="boot-label">Integration:</span>
+                <code class="boot-cmd">Set Mission Control as workspace → load skills/antigravity/SKILL.md</code>
+              </div>
+            </div>
+            <div class="platform-how">
+              <h4>How It Works</h4>
+              <div class="flow-steps">
+                <div class="flow-step">
+                  <div class="step-num">1</div>
+                  <div class="step-text">Set Mission Control folder as Antigravity workspace</div>
+                </div>
+                <div class="flow-step">
+                  <div class="step-num">2</div>
+                  <div class="step-text">SKILL.md instructs reading identity + state files</div>
+                </div>
+                <div class="flow-step">
+                  <div class="step-num">3</div>
+                  <div class="step-text">Knowledge Items sync context across conversations</div>
+                </div>
+                <div class="flow-step">
+                  <div class="step-num">4</div>
+                  <div class="step-text">Wind-down updates SESSION.md for next session</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cursor -->
+        <div class="platform-panel" id="panel-cursor">
+          <div class="platform-content">
+            <div class="platform-info">
+              <h3>Cursor</h3>
+              <p class="platform-tagline">AI-powered VS Code fork. Uses .cursorrules files.</p>
+              <div class="feature-list">
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Reads <code>.cursorrules</code> from project root</span>
+                </div>
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>@file references load context on demand</span>
+                </div>
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Composer agent mode for multi-file edits</span>
+                </div>
+                <div class="feature">
+                  <span class="feature-check">✓</span>
+                  <span>Notepad feature for persistent scratchpads</span>
+                </div>
+              </div>
+              <div class="platform-boot">
+                <span class="boot-label">Integration:</span>
+                <code class="boot-cmd">Open Mission Control folder → .cursorrules boots the protocol</code>
+              </div>
+            </div>
+            <div class="platform-how">
+              <h4>How It Works</h4>
+              <div class="flow-steps">
+                <div class="flow-step">
+                  <div class="step-num">1</div>
+                  <div class="step-text">Open Mission Control folder in Cursor</div>
+                </div>
+                <div class="flow-step">
+                  <div class="step-num">2</div>
+                  <div class="step-text">.cursorrules auto-loads boot protocol</div>
+                </div>
+                <div class="flow-step">
+                  <div class="step-num">3</div>
+                  <div class="step-text">Use @file to reference identity and state files</div>
+                </div>
+                <div class="flow-step">
+                  <div class="step-num">4</div>
+                  <div class="step-text">Agent mode reads/writes session handoffs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- File Tree -->
+  <section class="file-tree-section" id="setup">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Setup</span>
+        <h2>One folder. <span class="gradient-text">Everything inside.</span></h2>
+        <p>Copy this structure to your Google Drive and you're done.</p>
+      </div>
+
+      <div class="tree-container">
+        <div class="tree-window">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="terminal-title">G:\My Drive\Mission Control</span>
+          </div>
+          <div class="tree-body">
+            <div class="tree-line"><span class="tree-folder">📂 Mission Control/</span></div>
+            <div class="tree-line l1"><span class="tree-file boot">📄 CLAUDE.md</span><span class="tree-label">Boot protocol — auto-loaded</span></div>
+            <div class="tree-line l1"><span class="tree-file">📄 SKILL.md</span><span class="tree-label">Orchestration hub</span></div>
+            <div class="tree-line l1"><span class="tree-file">📄 .cursorrules</span><span class="tree-label">Cursor boot file</span></div>
+            <div class="tree-line l1"><span class="tree-folder">📂 identity/</span></div>
+            <div class="tree-line l2"><span class="tree-file">🧬 SOUL.md</span><span class="tree-label">Constitutional principles</span></div>
+            <div class="tree-line l2"><span class="tree-file">🎭 VOICE.md</span><span class="tree-label">Personality & tone</span></div>
+            <div class="tree-line l2"><span class="tree-file">🧠 MEMORY.md</span><span class="tree-label">What Claude knows about you</span></div>
+            <div class="tree-line l1"><span class="tree-folder">📂 state/</span></div>
+            <div class="tree-line l2"><span class="tree-file hot">📋 SESSION.md</span><span class="tree-label">⭐ The secret weapon</span></div>
+            <div class="tree-line l2"><span class="tree-file">📊 pulse.md</span><span class="tree-label">Project dashboard</span></div>
+            <div class="tree-line l2"><span class="tree-file">🎯 focus.json</span><span class="tree-label">Attention state</span></div>
+            <div class="tree-line l2"><span class="tree-file">📦 projects.json</span><span class="tree-label">Project registry</span></div>
+            <div class="tree-line l2"><span class="tree-folder">📂 daily-log/</span><span class="tree-label">Session history</span></div>
+            <div class="tree-line l1"><span class="tree-folder">📂 skills/</span><span class="tree-label">Load on demand</span></div>
+            <div class="tree-line l2"><span class="tree-folder dim">📂 your-project/SKILL.md</span></div>
+            <div class="tree-line l1"><span class="tree-folder">📂 .planning/</span><span class="tree-label">GSD framework</span></div>
+            <div class="tree-line l1"><span class="tree-folder">📂 scripts/</span><span class="tree-label">Utility scripts</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Insight -->
+  <section class="insight">
+    <div class="container">
+      <div class="insight-card">
+        <div class="insight-tag">The Core Insight</div>
+        <blockquote>
+          When you open Claude Code in a directory that contains a <code>CLAUDE.md</code> file,
+          it automatically loads that file into its system prompt.
+        </blockquote>
+        <p>That's the entire trick. Everything else is just being smart about what you put in that file and what you tell Claude to read from there.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it replaces -->
+  <section class="replaces">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What This Replaces</span>
+        <h2>No more <span class="gradient-text">black boxes.</span></h2>
+      </div>
+      <div class="replaces-grid">
+        <div class="replace-card">
+          <div class="replace-old">Claude.ai Memory</div>
+          <div class="replace-arrow">→</div>
+          <div class="replace-new">SESSION.md + MEMORY.md</div>
+          <div class="replace-why">Explicit, auditable, editable</div>
+        </div>
+        <div class="replace-card">
+          <div class="replace-old">Claude CoWork</div>
+          <div class="replace-arrow">→</div>
+          <div class="replace-new">Boot / Wind-Down Protocol</div>
+          <div class="replace-why">No persistent server needed</div>
+        </div>
+        <div class="replace-card">
+          <div class="replace-old">Custom GPTs / Projects</div>
+          <div class="replace-arrow">→</div>
+          <div class="replace-new">Identity + Skill Files</div>
+          <div class="replace-why">You own and edit the files</div>
+        </div>
+        <div class="replace-card">
+          <div class="replace-old">LangChain / CrewAI</div>
+          <div class="replace-arrow">→</div>
+          <div class="replace-new">Markdown on Google Drive</div>
+          <div class="replace-why">Zero dependencies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">◉</span>
+          <span>Mission Control</span>
+        </div>
+        <p class="footer-tagline">Built in an evening. With files you can read, edit, and own.</p>
+        <div class="footer-stats">
+          <div class="stat">
+            <div class="stat-value">0</div>
+            <div class="stat-label">APIs</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Databases</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Docker Containers</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">∞</div>
+            <div class="stat-label">Memory</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
